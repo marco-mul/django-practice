@@ -1,0 +1,10 @@
+{% extends "thisismynewapp/base.html" %}
+
+{% block title %}View Lists{% endblock %} 
+
+{% block content %}
+    <h1>View Lists</h1>
+    {% for list in user.todolist_set.all %}
+        <p><a href="/{{list.id}}">{{ list.name }}</a></p>
+    {% endfor %}
+{% endblock %}

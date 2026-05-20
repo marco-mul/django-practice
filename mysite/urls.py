@@ -16,8 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include # Import the include function (not done automatically)
+from register import views as v # Import the views from the register app (not done automatically)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include("thisismynewapp.urls")),
+    path("register/", v.register, name="register"), # Include the URL patterns from the register app (not done automatically)
+    path('', include("thisismynewapp.urls")), # Include the URL patterns from the thisismynewapp app (not done automatically)
+    path('', include("django.contrib.auth.urls")), # Include the URL patterns for authentication (not done automatically)
 ]

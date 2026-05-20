@@ -37,6 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'crispy_forms', # Add crispy_forms to the list of installed apps
+    'crispy_bootstrap4', # Add crispy_bootstrap4 to the list of installed apps
+    'thisismynewapp.apps.ThisismynewappConfig', # Add the new app to the list of installed apps
+    'register.apps.RegisterConfig', # Add the register app to the list of installed apps
 ]
 
 MIDDLEWARE = [
@@ -115,3 +119,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+CRISPY_TEMPLATE_PACK = 'bootstrap4' # Add this line to specify the template pack for crispy_forms
+
+LOGIN_REDIRECT_URL = '/' # Add this line to specify the URL to redirect to after a successful login and override the default behavior of redirecting to the admin page after login.
+
+LOGOUT_REDIRECT_URL = '/' # Add this line to specify the URL to redirect to after a successful logout and override the default behavior of redirecting to the admin page after logout.

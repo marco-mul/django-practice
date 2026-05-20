@@ -1,0 +1,32 @@
+{% extends "thisismynewapp/base.html" %} {% block title%}ToDo List{% endblock %}
+{% block content %}
+<h2>{{ls.name}}</h2>
+<form method="POST" action="#">
+  {% csrf_token %}
+  <!-- This line is used to include a CSRF (Cross-Site Request Forgery) token in the form. It is a security measure to protect against CSRF attacks, which are malicious attempts to submit forms on behalf of an authenticated user without their consent. By including the {% csrf_token %} template tag, Django will generate a unique token for each form submission and validate it on the server side to ensure that the request is legitimate. -->
+  {% for item in ls.todoitem_set.all %}
+  <!-- Loop through all items in the ToDoList, we don't use parentheses after "all" -->
+  <div class="input-group mb-3">
+    <div class="input-group-prepend">
+      <div class="input-group-text">
+        {% if item.complete == True %}
+        <input type="checkbox" value="clicked" name="c{{item.id}}" checked />
+        {% else %}
+        <input type="checkbox" value="clicked" name="c{{item.id}}" />
+        {% endif %}
+      </div>
+    </div>
+    <input type="text" value="{{item.text}}" class="form-control" />
+  </div>
+  {% endfor %}
+
+  <div class="input-group mb-3">
+    <div class="input-group-prepend">
+      <button type="submit" name="newItem" value="newItem" class="btn btn-success">Add Item</button>
+    </div>
+    <input type="text" name="new" placeholder="New Item Name" />
+  </div>
+
+  <button type="submit" name="save" value="save" class="btn btn-success">Save</button>
+</form>
+{% endblock %}

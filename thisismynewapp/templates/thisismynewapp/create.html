@@ -1,0 +1,16 @@
+{% extends "thisismynewapp/base.html" %} 
+{% block title%}Create ToDo List{% endblock %} 
+{% block content %}
+<h2>Create a new list</h2>
+<form method="POST" action="/create/" class="form-group">
+  {% csrf_token %}
+  <!-- This line is used to include a CSRF (Cross-Site Request Forgery) token in the form. It is a security measure to protect against CSRF attacks, which are malicious attempts to submit forms on behalf of an authenticated user without their consent. By including the {% csrf_token %} template tag, Django will generate a unique token for each form submission and validate it on the server side to ensure that the request is legitimate. -->
+  <div class="input-group mb-3">
+    {{form.name}}
+    <!-- This line renders the form fields defined in the CreateNewList form as paragraphs. The as_p method is used to display the form fields in a paragraph format, with each field and its corresponding label displayed in a separate paragraph. -->
+    <div class="input-group-prepend">
+        <button type="submit" name="save" class="btn btn-success">Create List</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
